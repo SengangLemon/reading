@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSAT English Reading Analyzer</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .passage-content p {
+            margin-bottom: 0.75em;
+            line-height: 1.8;
+        }
+        .passage-content ol,
+        .passage-content ul {
+            margin-left: 1.5em;
+            list-style-type: decimal;
+        }
+        .passage-content li {
+            margin-bottom: 0.5em;
+            line-height: 1.8;
+        }
+        /* Strategy inline highlight with tooltip */
+        .strategy-highlight {
+            background-color: #fefcbf;
+            padding: 0.1em 0.3em;
+            border-radius: 0.25em;
+            cursor: pointer;
+            position: relative;
+            display: inline;
+        }
+        .strategy-highlight:hover {
+            background-color: #fcd34d;
+        }
+        .strategy-highlight-tooltip {
+            visibility: hidden;
+            background-color: #1f2937;
+            color: #fff;
+            text-align: left;
+            border-radius: 6px;
+            padding: 6px 10px;
+            position: absolute;
+            z-index: 200;
+            bottom: 130%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            white-space: normal;
+            font-size: 0.82em;
+            max-width: 280px;
+            min-width: 140px;
+            line-height: 1.5;
+            pointer-events: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+        }
+        .strategy-highlight:hover .strategy-highlight-tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+        .strategy-highlight-tooltip::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #1f2937 transparent transparent transparent;
+        }
+        /* Answer feedback states */
+        .correct-answer-highlight {
+            background-color: #d1fae5;
+            border: 1px solid #34d399;
+            padding: 0.2em 0.4em;
+            border-radius: 0.25em;
+        }
+        .user-answer-correct {
+            border: 2px solid #34d399 !important;
+            background-color: #ecfdf5 !important;
+        }
+        .user-answer-incorrect {
+            border: 2px solid #ef4444 !important;
+            background-color: #fef2f2 !important;
+        }
+        /* Option button base */
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            padding: 0.65rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            background-color: #f9fafb;
+            color: #1f2937;
+            font-size: 0.97rem;
+            line-height: 1.6;
+            cursor: pointer;
+            transition: background-color 0.15s, border-color 0.15s;
+        }
+        .option-btn:hover:not(:disabled) {
+            background-color: #eff6ff;
+            border-color: #3b82f6;
+        }
+        .option-btn:disabled {
+            cursor: default;
+        }
+        /* Passage list item */
+        .passage-list-item {
+            padding: 0.75rem 1rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            background-color: #f9fafb;
+            cursor: pointer;
+            transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+        }
+        .passage-list-item:hover {
+            background-color: #eff6ff;
+            border-color: #3b82f6;
+            box-shadow: 0 2px 6px rgba(59,130,246,0.15);
+        }
+        .passage-list-item.active {
+            background-color: #dbeafe;
+            border-color: #2563eb;
+            box-shadow: 0 2px 8px rgba(37,99,235,0.2);
+        }
+        /* Spinner */
+        .loader {
+            border: 4px solid #e5e7eb;
+            border-top: 4px solid #3b82f6;
+            border-radius: 50%;
+            width: 34px;
+            height: 34px;
+            animation: spin 0.85s linear infinite;
+        }
+        @keyframes spin {
+            0%   { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        /* Sticky sidebar scroll fix */
+        @media (min-width: 1024px) {
+            .sidebar-scroll {
+                max-height: calc(100vh - 4rem);
+                overflow-y: auto;
+            }
+        }
+        /* Smooth section reveal */
+        .fade-in {
+            animation: fadeIn 0.3s ease forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+    <div class="container mx-auto p-4 md:p-8">
+
+        <!-- ===== Header ===== -->
+        <header class="mb-8 bg-white shadow-sm rounded-lg p-6">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-blue-700 mb-2">
+                CSAT English Reading Analyzer
+            </h1>
+            <p class="text-gray-600 text-base md:text-lg">
+                수능·평가원 외국어영역 읽기 지문을 유형별로 분석하고, 문제풀이 기법을 정형화하여 실전 튜토링을 제공합니다.
+            </p>
+        </header>
+
+        <!-- ===== Main Layout Grid ===== -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+            <!-- ===== Left Sidebar: Search & Filters ===== -->
+            <aside class="lg:col-span-1">
+                <div class="bg-white shadow-lg rounded-lg p-6 sticky top-6 sidebar-scroll">
+                    <h2 class="text-xl font-bold text-gray-800 mb-5 flex items-center">
+                        <i class="fas fa-search mr-3 text-blue-500"></i>지문 검색
+                    </h2>
+
+                    <!-- Year -->
+                    <div class="mb-4">
+                        <label for="year-select" class="block text-sm font-medium text-gray-700 mb-1">연도</label>
+                        <select id="year-select"
+                                class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 bg-gray-50 text-gray-900 text-sm">
+                            <option value="">전체 연도</option>
+                        </select>
+                    </div>
+
+                    <!-- Month / Exam type -->
+                    <div class="mb-4">
+                        <label for="month-select" class="block text-sm font-medium text-gray-700 mb-1">시행 (6월 / 9월 / 수능)</label>
+                        <select id="month-select"
+                                class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 bg-gray-50 text-gray-900 text-sm">
+                            <option value="">전체 시행</option>
+                            <option value="6">6월 모의고사</option>
+                            <option value="9">9월 모의고사</option>
+                            <option value="11">대학수학능력시험</option>
+                        </select>
+                    </div>
+
+                    <!-- Question type -->
+                    <div class="mb-4">
+                        <label for="type-select" class="block text-sm font-medium text-gray-700 mb-1">유형</label>
+                        <select id="type-select"
+                                class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 bg-gray-50 text-gray-900 text-sm">
+                            <option value="">전체 유형</option>
+                        </select>
+                    </div>
+
+                    <!-- Keyword -->
+                    <div class="mb-5">
+                        <label for="keyword-search" class="block text-sm font-medium text-gray-700 mb-1">키워드 검색</label>
+                        <div class="relative">
+                            <input type="text" id="keyword-search"
+                                   placeholder="지문 내용 또는 문제 유형 키워드"
+                                   class="block w-full pl-9 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 bg-gray-50 text-gray-900 text-sm">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-keyboard text-gray-400 text-sm"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Search button -->
+                    <button id="search-button"
+                            class="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold py-2.5 px-4 rounded-lg shadow-md transition duration-200 flex items-center justify-center text-sm">
+                        <i class="fas fa-filter mr-2"></i>지문 필터링
+                    </button>
+
+                    <hr class="my-6 border-gray-200">
+
+                    <!-- Results list -->
+                    <h3 class="text-base font-bold text-gray-800 mb-3 flex items-center">
+                        <i class="fas fa-list-alt mr-2 text-blue-500"></i>검색 결과
+                        <span id="result-count" class="ml-auto text-xs text-gray-500 font-normal"></span>
+                    </h3>
+
+                    <!-- Loader inside list -->
+                    <div id="passage-list-loader" class="flex justify-center items-center py-6 hidden">
+                        <div class="loader"></div>
+                    </div>
+
+                    <!-- Empty state -->
+                    <p id="no-passages-found" class="text-gray-500 text-center text-sm py-6 hidden">
+                        검색된 지문이 없습니다.
+                    </p>
+
+                    <!-- Passage list items -->
+                    <div id="passage-list" class="space-y-2 max-h-80 overflow-y-auto pr-1" role="list" aria-label="검색된 지문 목록">
+                        <!-- Dynamically populated by app.js -->
+                    </div>
+                </div>
+            </aside>
+
+            <!-- ===== Main Content Area ===== -->
+            <main class="lg:col-span-2 space-y-8">
+
+                <!-- ── Passage Display Section ── -->
+                <section class="bg-white shadow-lg rounded-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-book-open mr-3 text-blue-500"></i>지문 및 문제
+                    </h2>
+
+                    <!-- Passage metadata (year / exam / type / number) -->
+                    <div id="selected-passage-info" class="text-sm text-blue-700 mb-3 font-semibold tracking-wide hidden">
+                        <!-- e.g. "2023년 수능 | 빈칸 추론 | 34번" -->
+                    </div>
+
+                    <!-- Loading spinner -->
+                    <div id="passage-loader" class="flex justify-center items-center py-10 hidden">
+                        <div class="loader"></div>
+                    </div>
+
+                    <!-- Empty / prompt state -->
+                    <p id="select-passage-prompt" class="text-gray-500 text-center py-10 text-sm">
+                        왼쪽 목록에서 지문을 선택하여 내용을 확인하세요.
+                    </p>
+
+                    <!-- Passage body + question + options -->
+                    <div id="passage-display" class="hidden fade-in">
+
+                        <!-- Passage text -->
+                        <div id="passage-content"
+                             class="passage-content text-gray-800 leading-relaxed text-[0.96rem] mb-6
+                                    border border-gray-200 bg-gray-50 p-4 rounded-md">
+                        </div>
+
+                        <!-- Question stem -->
+                        <div id="passage-question" class="mb-3 text-base font-semibold text-gray-900"></div>
+
+                        <!-- Answer choices -->
+                        <div id="passage-options" class="space-y-2" role="group" aria-label="선택지"></div>
+
+                        <!-- Practice controls -->
+                        <div id="practice-controls" class="mt-6 flex flex-wrap gap-3">
+                            <button id="submit-answer-button"
+                                    class="bg-green-600 hover:bg-green-700 active:bg-green-800 text-white font-semibold py-2 px-5 rounded-lg shadow-md transition duration-200 flex items-center text-sm">
+                                <i class="fas fa-check-circle mr-2"></i>정답 확인
+                            </button>
+                            <button id="show-analysis-button"
+                                    class="bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold py-2 px-5 rounded-lg shadow-md transition duration-200 flex items-center text-sm">
+                                <i class="fas fa-lightbulb mr-2"></i>풀이 기법 / 해설 보기
+                            </button>
+                            <button id="reset-practice-button"
+                                    class="bg-gray-500 hover:bg-

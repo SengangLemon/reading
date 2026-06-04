@@ -1,0 +1,46 @@
+{
+  "project_name": "csat_english_reading_analyzer",
+  "description": "한국 수능/평가원 외국어영역 읽기 지문을 유형별로 분석하고 문제풀이기법을 정형화하여 튜토링하는 시스템",
+  "files": [
+    {
+      "path": "backend/main.py",
+      "role": "BACKEND",
+      "description": "FastAPI 진입점: 지문 분석, 유형 분류, 풀이기법 추천 API 엔드포인트 정의"
+    },
+    {
+      "path": "backend/analyzer.py",
+      "role": "BACKEND",
+      "description": "지문 유형 분류(주제/요지/빈칸/순서 등) 및 문제풀이기법(키워드추적, 논리흐름, 역접접속사 등) 적용 핵심 분석 모듈"
+    },
+    {
+      "path": "backend/db.py",
+      "role": "BACKEND",
+      "description": "SQLite 기반 기출문제 DB 스키마 정의 및 CRUD: 연도/월/문항번호/지문/유형/풀이기법 저장"
+    },
+    {
+      "path": "backend/data_loader.py",
+      "role": "BACKEND",
+      "description": "평가원 기출 지문 JSON 데이터를 파싱하여 DB에 일괄 적재하는 CLI 스크립트"
+    },
+    {
+      "path": "data/passages_sample.json",
+      "role": "BACKEND",
+      "description": "연도별 6월/9월/수능 기출 지문, 문항 유형, 정답, 풀이기법 메타데이터 샘플 JSON"
+    },
+    {
+      "path": "requirements.txt",
+      "role": "BACKEND",
+      "description": "FastAPI, uvicorn, SQLAlchemy, pydantic, openai 등 의존 패키지 목록"
+    },
+    {
+      "path": "frontend/index.html",
+      "role": "FRONTEND",
+      "description": "지문 검색/열람, 유형별 풀이기법 안내, 실전 풀이 연습 UI를 제공하는 단일 페이지 HTML+Tailwind CSS"
+    },
+    {
+      "path": "frontend/app.js",
+      "role": "FRONTEND",
+      "description": "API 호출, 지문 렌더링, 풀이기법 하이라이팅, 사용자 답안 제출 및 해설 표시 인터랙션 처리 JS"
+    }
+  ]
+}

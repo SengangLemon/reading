@@ -1,0 +1,190 @@
+[
+  {
+    "passages": [
+      {
+        "id": "2024_06_28",
+        "year": 2024,
+        "month": 6,
+        "exam_type": "모의평가",
+        "question_number": 28,
+        "question_type": "주제",
+        "question_type_code": "MAIN_TOPIC",
+        "answer": 3,
+        "difficulty": "중",
+        "passage_text": "Architects might say a machine can never design a building as creative as one designed by a human because creativity requires consciousness and intentionality. But such an argument misunderstands what architectural creativity consists of. To design a building, architects must solve many complex problems simultaneously: structural stability, spatial efficiency, aesthetic appeal, user needs, building codes, and budget constraints. Each of these involves technical knowledge and experience. When an AI system is trained on thousands of architectural designs and can generate novel combinations that satisfy all these constraints, it is performing a form of creative problem-solving. The output may not have the emotional resonance of a work conceived by a human architect, but it demonstrates a functional creativity — the ability to produce new and useful configurations. Whether this constitutes 'true' creativity is ultimately a philosophical question, but the practical value of AI-assisted design is undeniable.",
+        "topic": "AI의 건축 설계에서의 기능적 창의성",
+        "main_idea": "AI는 기능적 창의성을 통해 건축 설계에서 실질적인 가치를 발휘한다",
+        "passage_structure": {
+          "structure_type": "두괄식",
+          "intro": "문제 제기 — 기계는 창의적 설계 불가능하다는 주장",
+          "body": "반박 — 건축 창의성의 본질은 복잡한 문제 해결에 있음",
+          "conclusion": "AI의 기능적 창의성의 실용적 가치 인정"
+        },
+        "solving_techniques": [
+          {
+            "technique_id": "T01",
+            "technique_name": "역접접속사 전환점 파악",
+            "technique_code": "CONTRAST_SIGNAL",
+            "description": "But, However, Yet 등 역접 접속사 뒤에 핵심 주장이 등장한다",
+            "application": "'But such an argument misunderstands...' — 이 문장 이후가 필자의 실제 주장",
+            "key_sentence": "But such an argument misunderstands what architectural creativity consists of.",
+            "signal_words": ["But", "However", "Yet", "Nevertheless"]
+          },
+          {
+            "technique_id": "T02",
+            "technique_name": "키워드 반복 추적",
+            "technique_code": "KEYWORD_TRACKING",
+            "description": "지문 전체에서 반복되는 핵심 어휘를 추적하여 주제를 파악한다",
+            "application": "'creativity', 'creative', 'design', 'AI' 등이 반복되어 주제를 형성",
+            "repeated_keywords": ["creativity", "creative", "design", "AI", "architectural"]
+          },
+          {
+            "technique_id": "T03",
+            "technique_name": "필자 태도 파악",
+            "technique_code": "AUTHOR_STANCE",
+            "description": "필자가 긍정/부정/중립 중 어떤 입장인지 판단하여 주제문 선별",
+            "application": "'undeniable', 'functional creativity' 등 긍정적 어조 → AI 설계 능력에 우호적 입장",
+            "stance_keywords": ["undeniable", "functional creativity", "practical value"]
+          }
+        ],
+        "distractor_analysis": {
+          "trap_types": ["과도한 일반화", "지엽적 내용", "반대 주장 선택"],
+          "common_mistakes": "AI가 인간과 동등하다는 내용이나 '진정한 창의성' 철학적 논쟁으로 오답 선택 주의"
+        },
+        "tutoring_guide": {
+          "step1": "역접접속사(But) 뒤 문장을 핵심 주장 후보로 표시",
+          "step2": "반복 키워드(creativity, AI, design) 추적하여 주제 범위 파악",
+          "step3": "결론부 'functional creativity', 'practical value' 확인으로 주제 확정",
+          "step4": "선택지에서 지엽적 내용(예: 건축법규, 예산) 제거 후 핵심 주제 선택"
+        },
+        "vocabulary": [
+          {"word": "intentionality", "meaning": "의도성", "pos": "noun"},
+          {"word": "simultaneously", "meaning": "동시에", "pos": "adverb"},
+          {"word": "aesthetic", "meaning": "미적인", "pos": "adjective"},
+          {"word": "resonance", "meaning": "공명, 반향", "pos": "noun"},
+          {"word": "conceived", "meaning": "구상된", "pos": "verb"},
+          {"word": "configurations", "meaning": "구성, 배치", "pos": "noun"},
+          {"word": "undeniable", "meaning": "부인할 수 없는", "pos": "adjective"}
+        ]
+      },
+      {
+        "id": "2024_06_29",
+        "year": 2024,
+        "month": 6,
+        "exam_type": "모의평가",
+        "question_number": 29,
+        "question_type": "주제",
+        "question_type_code": "MAIN_TOPIC",
+        "answer": 2,
+        "difficulty": "중상",
+        "passage_text": "The transition from hunter-gatherer societies to agricultural communities fundamentally altered the human relationship with time. Hunter-gatherers lived according to immediate ecological rhythms — following animal migrations, tracking seasonal fruits, responding to weather. Time was experienced as a series of present moments, each demanding attention and adaptation. Agriculture introduced a new temporal orientation: planning for future harvests required farmers to think months ahead, to store resources, and to invest labor now for rewards later. This shift created what we might call 'deferred gratification culture' — the systematic practice of sacrificing present comfort for future benefit. Historians and anthropologists have argued that this cognitive shift, more than any tool or technology, was the true revolution of the Neolithic period, reshaping how humans perceive, value, and organize time itself.",
+        "topic": "농업의 등장이 인간의 시간 인식에 미친 변화",
+        "main_idea": "농경사회로의 전환은 인간의 시간 인식을 현재 중심에서 미래 지향적으로 근본적으로 바꾸었다",
+        "passage_structure": {
+          "structure_type": "미괄식",
+          "intro": "수렵채집 사회의 시간 인식 — 현재 중심",
+          "body": "농업의 등장과 미래 지향적 시간 인식의 형성",
+          "conclusion": "이 인지적 변화가 신석기 시대의 진정한 혁명"
+        },
+        "solving_techniques": [
+          {
+            "technique_id": "T04",
+            "technique_name": "대비 구조 파악",
+            "technique_code": "CONTRAST_STRUCTURE",
+            "description": "두 대상을 비교/대비하는 구조에서 필자가 강조하는 쪽이 주제",
+            "application": "수렵채집(현재적 시간) vs 농경(미래 지향적 시간) — 대비를 통해 변화 강조",
+            "contrast_pair": ["hunter-gatherer/present moments", "agriculture/future planning"]
+          },
+          {
+            "technique_id": "T05",
+            "technique_name": "인과관계 추적",
+            "technique_code": "CAUSAL_CHAIN",
+            "description": "원인-결과 연결고리를 추적하여 필자의 핵심 주장 파악",
+            "application": "농업 도입 → 미래 계획 필요 → 지연된 만족 문화 → 시간 인식의 근본적 변화",
+            "causal_signals": ["introduced", "required", "created", "reshaping"]
+          },
+          {
+            "technique_id": "T06",
+            "technique_name": "결론부 강조 표현 포착",
+            "technique_code": "CONCLUSION_EMPHASIS",
+            "description": "지문 말미의 강조 표현(true, fundamental, most important 등)이 핵심 주장",
+            "application": "'the true revolution', 'more than any tool or technology' — 결론의 강조 표현이 주제 확정",
+            "emphasis_expressions": ["true revolution", "more than any tool or technology", "fundamentally altered"]
+          }
+        ],
+        "distractor_analysis": {
+          "trap_types": ["수단과 목적 혼동", "세부 내용 주제화"],
+          "common_mistakes": "도구나 기술의 발전을 주제로 착각하거나, 식량 저장 방법을 주제로 선택하는 오류 주의"
+        },
+        "tutoring_guide": {
+          "step1": "도입부에서 '수렵채집 vs 농경' 대비 구조 인식",
+          "step2": "인과 신호어(introduced, required, created) 추적",
+          "step3": "결론부 강조 표현 'true revolution' 확인",
+          "step4": "주제가 '시간 인식의 변화'임을 확정하고 해당 선택지 선택"
+        },
+        "vocabulary": [
+          {"word": "transition", "meaning": "전환, 이행", "pos": "noun"},
+          {"word": "ecological", "meaning": "생태학적", "pos": "adjective"},
+          {"word": "temporal", "meaning": "시간적", "pos": "adjective"},
+          {"word": "deferred", "meaning": "지연된", "pos": "adjective"},
+          {"word": "gratification", "meaning": "만족", "pos": "noun"},
+          {"word": "anthropologists", "meaning": "인류학자들", "pos": "noun"},
+          {"word": "Neolithic", "meaning": "신석기 시대의", "pos": "adjective"}
+        ]
+      },
+      {
+        "id": "2024_09_31",
+        "year": 2024,
+        "month": 9,
+        "exam_type": "모의평가",
+        "question_number": 31,
+        "question_type": "빈칸",
+        "question_type_code": "BLANK_COMPLETION",
+        "answer": 4,
+        "difficulty": "상",
+        "passage_text": "Scientists studying animal behavior have long debated whether animals possess genuine self-awareness or merely respond to stimuli in ways that mimic self-awareness. The classic test for self-awareness is the mirror test: an animal is marked with an odorless dye and placed before a mirror. If the animal investigates the mark on its own body — rather than treating the mirror image as another animal — it is considered to demonstrate self-recognition. Chimpanzees, dolphins, and elephants have passed this test. However, critics argue that passing the mirror test may reflect ____________ rather than true self-awareness, since some animals with complex social behaviors also pass the test, suggesting that social intelligence — the ability to model others' mental states — might produce the same behavioral outcome as genuine self-recognition.",
+        "blank_position": "후반부",
+        "blank_hint": "반론 제시 구조 — 거울 테스트 통과가 '진정한 자아 인식'이 아닌 다른 것을 반영할 수 있다",
+        "answer_choice": "social cognitive ability rather than self-awareness",
+        "topic": "거울 테스트와 동물 자아 인식의 한계",
+        "main_idea": "거울 테스트 통과가 진정한 자아 인식이 아닌 사회적 인지 능력을 반영할 수 있다",
+        "passage_structure": {
+          "structure_type": "양괄식(반전형)",
+          "intro": "동물 자아 인식 논쟁 제시",
+          "body": "거울 테스트 설명 및 통과 사례",
+          "conclusion": "반론 — 거울 테스트 통과의 대안적 해석"
+        },
+        "solving_techniques": [
+          {
+            "technique_id": "T07",
+            "technique_name": "빈칸 앞뒤 연결어 분석",
+            "technique_code": "BLANK_CONTEXT_ANALYSIS",
+            "description": "빈칸이 포함된 문장의 연결어와 주변 문장을 분석하여 빈칸의 논리적 역할 파악",
+            "application": "'rather than true self-awareness' — 빈칸은 자아 인식과 대비되는 개념, 'since' 이하에서 단서 제공",
+            "key_connectors": ["rather than", "since", "suggesting that", "might produce"]
+          },
+          {
+            "technique_id": "T08",
+            "technique_name": "역접 반전 구조 빈칸 풀이",
+            "technique_code": "REVERSAL_BLANK",
+            "description": "However 등 역접 뒤 빈칸은 앞 내용과 반대되는 개념이 들어감",
+            "application": "앞: 거울 테스트 = 자아 인식 증거 / 뒤: However + 빈칸 = 자아 인식이 아닌 다른 것",
+            "signal_words": ["However", "critics argue", "rather than"]
+          },
+          {
+            "technique_id": "T09",
+            "technique_name": "재진술 단서 활용",
+            "technique_code": "PARAPHRASE_CLUE",
+            "description": "빈칸 이후 문장이 빈칸 내용을 재진술하는 경우 이를 역으로 활용",
+            "application": "'social intelligence — the ability to model others' mental states' → 빈칸에 들어갈 개념의 구체적 설명",
+            "restatement_signal": ["suggesting that", "social intelligence — the ability to model others' mental states"]
+          }
+        ],
+        "distractor_analysis": {
+          "trap_types": ["개념 혼동", "부분적 일치"],
+          "common_mistakes": "'genuine self-awareness'와 유사한 표현 선택 주의, 사회적 인지와 개인적 인지 혼동 주의"
+        },
+        "tutoring_guide": {
+          "step1": "빈칸 문장에서 'rather than true self-awareness' 확인 — 빈칸 ≠ 자아 인식",
+          "step2": "However 이후 반전 구조 인식",
+          "step3": "'since' 이하 재진술 단서: social intelligence = 빈칸의
